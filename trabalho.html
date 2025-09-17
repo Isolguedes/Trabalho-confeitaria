@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Confeitaria Doce Amor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf3;
+      text-align: center;
+      padding: 20px;
+    }
+
+    img.logo {
+      width: 150px;
+      margin-bottom: 10px;
+   
+    }
+
+    h1 {
+      color: #b04242;
+    }
+
+    .produto {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      display: inline-block;
+    }
+
+    .produto img {
+      width: 100%;
+      border-radius: 5px;
+      display: block;
+      margin: 0 auto;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .preco {
+      color: #b04242;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    button {
+      background: #b04242;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #carrinho {
+      margin-top: 30px;
+      padding: 15px;
+      border: 2px dashed #b04242;
+      display: inline-block;
+      background: white;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo -->
+  <img src="logo.jpg" alt="Logo" class="logo">
+
+  <!-- Título -->
+  <h1>confeitaria Sabor sol & Quel</h1>
+  <p>Encomendas pelo WhatsApp ou pessoalmente.</p>
+
+  <!-- Produtos -->
+  <div id="catalogo"></div>
+
+  <!-- Carrinho -->
+  <div id="carrinho">
+    <h2>Carrinho</h2>
+    <div id="itensCarrinho">Seu carrinho está vazio.</div>
+    <p><strong>Total:</strong> <span id="total">R$ 0,00</span></p>
+    <button onclick="finalizar()">Pedir pelo WhatsApp</button>
+  </div>
+
+  <script>
+    // Número do WhatsApp
+    const NUMERO = "5538999244236";
+    // Produtos disponíveis
+    const produtos = [
+    { nome: "Bolo de morango", preco: 50, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCEaSezoH-J3KpzPiAha3RUCwOIiLrhHqSxQ&s" },
+      { nome: "Brigadeiro (12 unid.)", preco: 28, img: "https://www.sabornamesa.com.br/media/k2/items/cache/a994012531a064cee191b71c491599f4_XL.jpg" },
+      { nome: "Cupcake Red Velvet", preco: 8.5, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmqC1w_eEtvl3hVN1ynIJk6xjQX3FUZxoCyw&s" }
+      
+    ];
+
+    // Carrinho de compras
+    let carrinho = [];
+
+    // Mostra os produtos na tela
+    const catalogo = document.getElementById("catalogo");
+    produtos.forEach((produto, indice) => {
+      catalogo.innerHTML += `
+        <div class="produto">
+          <img src="${produto.img}" alt="${produto.nome}">
+          <h3>${produto.nome}</h3>
+          <p class="preco">R$ ${produto.preco.toFixed(2)}</p>
+          <button onclick="adicionar(${indice})">Adicionar ao carrinho</button>
+        </div>
+      `;
+    });
+
+    // Adiciona um produto ao carrinho
+    function adicionar(indice) {
+      carrinho.push(produtos[indice]);
+      atualizarCarrinho();
+    }
+
+    // Atualiza o conteúdo do carrinho
+    function atualizarCarrinho() {
+      const itens = document.getElementById("itensCarrinho");
+      const totalSpan = document.getElementById("total");
+
+      if (carrinho.length === 0) {
+        itens.innerHTML = "Seu carrinho está vazio.";
+        totalSpan.textContent = "R$ 0,00";
+        return;
+      }
+
+      let texto = "";
+      let total = 0;
+
+      carrinho.forEach(produto => {
+        texto += `- ${produto.nome} (R$ ${produto.preco.toFixed(2)})<br>`;
+        total += produto.preco;
+      });
+
+      itens.innerHTML = texto;
+      totalSpan.textContent = "R$ " + total.toFixed(2);
+    }
+
+    // Finaliza o pedido e abre o WhatsApp
+    function finalizar() {
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+      }
+
+      let mensagem = "Olá, gostaria de fazer um pedido:\n\n";
+
+      carrinho.forEach(produto => {
+        mensagem += `- ${produto.nome} (R$ ${produto.preco.toFixed(2)})\n`;
+      });
+
+      const total = carrinho.reduce((soma, p) => soma + p.preco, 0);
+      mensagem += "\nTotal: R$ " + total.toFixed(2);
+
+      const link = `https://wa.me/${NUMERO}?text=${encodeURIComponent(mensagem)}`;
+      window.open(link);
+    }
+  </script>
+</body>
+</html>
